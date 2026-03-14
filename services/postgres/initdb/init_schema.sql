@@ -1,0 +1,7 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE SCHEMA IF NOT EXISTS auth_service;
+CREATE SCHEMA IF NOT EXISTS configuration_service;
+CREATE SCHEMA IF NOT EXISTS backup_service;
+CREATE SCHEMA IF NOT EXISTS analytics_service;
+CREATE SCHEMA IF NOT EXISTS notification_service;
