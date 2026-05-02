@@ -1,0 +1,22 @@
+services:
+  postgres-test:
+    image: postgres:16
+    container_name: dbshield-postgres-test
+    ports:
+      - "${POSTGRES_TEST_PORT:-55432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_TEST_USER:-dbshield_test}
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:-dbshield_test}
+      POSTGRES_DB: ${POSTGRES_TEST_DB:-dbshield_test}
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+      - ./services/postgres-test/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_TEST_USER:-dbshield_test} -d ${POSTGRES_TEST_DB:-dbshield_test}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_test_data:

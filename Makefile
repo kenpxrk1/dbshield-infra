@@ -1,8 +1,9 @@
-DC ?= docker compose
+DC ?= docker compose --env-file .env.example -f compose.yaml
 POSTGRES_USER ?= dbshield
 POSTGRES_DB ?= dbshield
 
-.PHONY: up down restart logs ps reset psql kafka-topics kafka-topics-create
+.PHONY: up down restart logs ps reset psql kafka-topics kafka-topics-create \
+	minio-up minio-down minio-logs minio-init
 
 up:
 	$(DC) up -d
@@ -31,3 +32,15 @@ kafka-topics:
 
 kafka-topics-create:
 	$(DC) run --rm kafka-init
+
+minio-up:
+	$(DC) up -d minio minio-init
+
+minio-down:
+	$(DC) stop minio minio-init
+
+minio-logs:
+	$(DC) logs -f --tail=100 minio
+
+minio-init:
+	$(DC) run --rm minio-init
